@@ -61,16 +61,8 @@ Os experimentos utilizam o conjunto de dados **Forest Cover Type**, originalment
 
 Todos os experimentos fixam a semente aleatória `RANDOM_STATE = 42` e foram executados em ambiente Python com `scikit-learn 1.6.1`, `pandas 2.2.3` e `numpy 2.4.6`.
 
-### Opção 1: Google Colab 
+### Google Colab 
 1. Abra o notebook desejado diretamente pelo link no GitHub ou faça upload dos arquivos da pasta `notebooks/` no [Google Colab](https://colab.research.google.com/).
 2. Execute as células sequencialmente (`Ambiente de execução > Executar tudo`).
 3. *Observação sobre tempo de execução:* O bloco de curva de aprendizagem no conjunto de dados completo (`02_experimentos_artigo.ipynb`) leva cerca de 30 minutos em instâncias gratuitas de 2 vCPUs. Os demais blocos executam em poucos minutos.
 
-### Opção 2: Ambiente local
-```bash
-git clone [https://github.com/](https://github.com/)<SEU-USUARIO>/classificacao-cobertura-vegetal-ml.git
-cd classificacao-cobertura-vegetal-ml
-python -m venv .venv
-source .venv/bin/activate  # No Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-jupyter notebook
