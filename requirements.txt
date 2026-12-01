@@ -1,0 +1,12 @@
+# Bibliotecas principais (versões exatas registradas na Seção 3.2 do artigo)
+numpy==2.4.6
+pandas==2.2.3
+scikit-learn==1.6.1
+
+# Análise estatística, visualização, acesso aos dados e exportação
+scipy
+matplotlib
+seaborn
+kagglehub
+openpyxl
+jupyter
