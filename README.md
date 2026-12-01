@@ -61,7 +61,7 @@ Os experimentos utilizam o conjunto de dados **Forest Cover Type**, originalment
 
 Todos os experimentos fixam a semente aleatória `RANDOM_STATE = 42` e foram executados em ambiente Python com `scikit-learn 1.6.1`, `pandas 2.2.3` e `numpy 2.4.6`.
 
-### Opção 1: Google Colab (recomendado)
+### Opção 1: Google Colab 
 1. Abra o notebook desejado diretamente pelo link no GitHub ou faça upload dos arquivos da pasta `notebooks/` no [Google Colab](https://colab.research.google.com/).
 2. Execute as células sequencialmente (`Ambiente de execução > Executar tudo`).
 3. *Observação sobre tempo de execução:* O bloco de curva de aprendizagem no conjunto de dados completo (`02_experimentos_artigo.ipynb`) leva cerca de 30 minutos em instâncias gratuitas de 2 vCPUs. Os demais blocos executam em poucos minutos.
