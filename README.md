@@ -3,9 +3,9 @@
 Repositório oficial com o código-fonte, notebooks reprodutíveis e planilhas de resultados do artigo científico homônimo, desenvolvido no âmbito da Universidade de Brasília (UnB) em articulação com o Programa Institucional de Bolsas de Extensão (PIBEX — vigência abril a dezembro de 2026).
 
 **Autores:**
-* Luiz Henrique Silva de Andrade (UnB)
-* João Pedro Freitas Maroja (UnB)
-* **Orientador:** Prof. Marcelo Carneiro Gonçalves (UnB)
+- Luiz Henrique Silva de Andrade (UnB)
+- João Pedro Freitas Maroja (UnB)
+- **Orientador:** Prof. Marcelo Carneiro Gonçalves (UnB)
 
 ---
 
@@ -22,11 +22,11 @@ Além da comparação tradicional em partição aleatória estratificada e valid
 | Caminho | Descrição |
 | :--- | :--- |
 | `README.md` | Documentação geral do projeto, resultados resumidos e instruções de reprodução. |
-| `requirements.txt` | Lista de bibliotecas Python e versões exatas utilizadas nos experimentos. |
+| `requirements.txt` | Lista de bibliotecas Python e versões utilizadas nos experimentos. |
 | `LICENSE` | Licença MIT aplicável ao código-fonte e aos notebooks deste repositório. |
 | `notebooks/01_exploracao_e_modelos_base.ipynb` | Análise exploratória completa (estatísticas descritivas, correlações de Pearson e Spearman, razão de correlação $\eta^2$, PCA, LDA, distribuição das classes) e modelos iniciais. |
 | `notebooks/02_experimentos_artigo.ipynb` | Pipeline experimental completo: comparação entre modelos, validação cruzada, sensibilidade ao número de árvores e `class_weight`, ablação, permutação agrupada, curva de aprendizagem no dataset integral e validação espacial por área (*leave-one-area-out*). |
-| `resultados/resultados_artigo.xlsx` | Planilha consolidada com as 17 abas de métricas e saídas numéricas utilizadas nas tabelas do artigo. |
+| `resultados/resultados_artigo.xlsx` | Planilha consolidada com as 22 abas de métricas e saídas numéricas utilizadas nas tabelas do artigo. |
 | `figuras/` | Gráficos em alta resolução gerados a partir dos experimentos para o manuscrito. |
 
 ---
@@ -35,10 +35,10 @@ Além da comparação tradicional em partição aleatória estratificada e valid
 
 Os experimentos utilizam o conjunto de dados **Forest Cover Type**, originalmente compilado por Blackard e Dean (1999) a partir de levantamentos cartográficos do *US Forest Service* (USFS) em quatro áreas selvagens do *Roosevelt National Forest* (Colorado, EUA): *Rawah*, *Neota*, *Comanche Peak* e *Cache la Poudre*.
 
-* **Dimensões:** 581.012 células de terreno ($30 \times 30\text{ m}$), sem valores ausentes.
-* **Atributos preditoras (54):** 10 variáveis numéricas contínuas (elevação, orientação, declividade, distâncias horizontal e vertical à hidrologia, distância horizontal a estradas, índices de sombreamento às 9h, 12h e 15h e distância horizontal a pontos de fogo) e 44 variáveis binárias *one-hot* (4 áreas selvagens e 40 tipos de solo).
-* **Variável-alvo (`Cover_Type`):** 7 classes de cobertura vegetal florestal (*Pinheiro-lodgepole*, *Espruce/Abeto*, *Pinheiro-ponderosa*, *Krummholz*, *Abeto-de-douglas*, *Álamo-tremedor* e *Choupo/Salgueiro*).
-* **Fonte e licença:** Disponível no [UCI Machine Learning Repository](https://doi.org/10.24432/C50K5N) e no [Kaggle](https://www.kaggle.com/datasets/uciml/forest-cover-type-dataset), sob licença **CC BY 4.0**.
+- **Dimensões:** 581.012 células de terreno ($30 \times 30\text{ m}$), sem valores ausentes.
+- **Atributos preditores (54):** 10 variáveis numéricas contínuas (elevação, orientação, declividade, distâncias horizontal e vertical à hidrologia, distância horizontal a estradas, índices de sombreamento às 9h, 12h e 15h e distância horizontal a pontos de fogo) e 44 variáveis binárias *one-hot* (4 áreas selvagens e 40 tipos de solo).
+- **Variável-alvo (`Cover_Type`):** 7 classes de cobertura vegetal florestal (*Pinheiro-lodgepole*, *Espruce/Abeto*, *Pinheiro-ponderosa*, *Krummholz*, *Abeto-de-douglas*, *Álamo-tremedor* e *Choupo/Salgueiro*).
+- **Fonte e licença:** Disponível no [UCI Machine Learning Repository](https://doi.org/10.24432/C50K5N) e no [Kaggle](https://www.kaggle.com/datasets/uciml/forest-cover-type-dataset), sob licença **CC BY 4.0**.
 
 > **Nota:** O arquivo bruto `covtype.csv` (~75 MB) não é versionado neste repositório. Os notebooks realizam o download automaticamente via `kagglehub` (com *fallback* nativo para `sklearn.datasets.fetch_covtype`).
 
@@ -53,7 +53,8 @@ Os experimentos utilizam o conjunto de dados **Forest Cover Type**, originalment
 | **HistGradientBoosting** (padrão, 100k) | 0,795 | 0,723 | Alta variância entre partições ($\pm 0,020$ na validação cruzada). |
 | **Random Forest** (100 árvores, 100k) | 0,907 | 0,839 | Melhor equilíbrio; validação cruzada (5-fold): $0,903 \pm 0,003$. |
 | **Random Forest** (dataset completo, 464.809 treino) | **0,953** | **0,924** | Avaliado sobre conjunto de teste fixo de 116.203 células. |
-| **Generalização espacial** (*leave-one-area-out*) | 0,335–0,599 | 0,241–0,438 | Queda acentuada ao testar em área selvagem ausente do treino. |
+| **Generalização espacial** (*leave-one-area-out*, 50 var.) | 0,335–0,599 | 0,241–0,438 | Queda acentuada ao testar em área selvagem ausente do treino. |
+| **Generalização espacial** (sem estradas e fogo) | 0,294–0,689 | 0,219–0,457 | Melhora em 3 de 4 áreas, confirmando *proxy* de localização. |
 
 ---
 
